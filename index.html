@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دكّان الدار | منتجات طبيعية</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 1) الألوان: غيّرها من هنا */
+:root{
+  color-scheme:light;
+  --bg:#f3f6ef; --text:#1d2b1f; --green:#2f5d3a; --gold:#e0a526; --card:#fff; --on-green:#fff;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark; --bg:#121a14; --text:#e8efe4; --green:#8fc49a; --card:#1c271e; --on-green:#10190f;}
+}
+/* 2) الأساسيات */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+.wrap{max-width:900px;margin:auto;padding:0 20px}
+h1,h2,.logo{font-family:"El Messiri",Tahoma,serif;line-height:1.4}
+header{padding:20px 0}
+.logo{font-size:1.5rem;color:var(--green)}
+/* 3) الواجهة: القوس هو العنصر المميز */
+.hero{background:var(--green);color:var(--on-green);text-align:center;
+  border-radius:220px 220px 16px 16px;padding:80px 24px 48px}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin-bottom:12px}
+.hero p{max-width:34ch;margin:0 auto 24px}
+.btn{display:inline-block;background:var(--gold);color:#1d2b1f;font-weight:700;
+  text-decoration:none;padding:12px 28px;border-radius:40px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,.float:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+/* 4) المنتجات */
+section{padding:48px 0}
+h2{margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.item{background:var(--card);padding:20px;border-radius:14px;border-bottom:4px solid var(--gold)}
+.price{font-weight:700;color:var(--green);margin:8px 0}
+.item a{color:var(--green);font-weight:700}
+footer{text-align:center;padding:24px 20px 96px}
+/* 5) زر واتساب العائم */
+.float{position:fixed;bottom:20px;left:20px;background:#25d366;color:#06240f;
+  font-weight:700;text-decoration:none;padding:12px 20px;border-radius:40px;
+  box-shadow:0 4px 14px #0005}
+</style>
+</head>
+<body>
+
+<header class="wrap"><div class="logo">دكّان الدار</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>خيرات البلاد، من الدار إليك</h1>
+    <p>عسل وزيت زيتون وتمر. اختر ما تحب واطلبه برسالة واحدة.</p>
+    <a class="btn wa" href="#" data-msg="السلام عليكم، أريد الاستفسار عن منتجاتكم">راسلنا على واتساب</a>
+  </div>
+
+  <section>
+    <h2>منتجاتنا</h2>
+    <div class="grid">
+      <article class="item">
+        <h3>عسل طبيعي</h3><p>علبة 500 غ</p>
+        <p class="price">500 دج</p>
+        <a class="wa" href="#" data-msg="أريد طلب العسل الطبيعي">اطلب العسل</a>
+      </article>
+      <article class="item">
+        <h3>زيت زيتون</h3><p>قارورة 1 لتر</p>
+        <p class="price">0000 دج</p>
+        <a class="wa" href="#" data-msg="أريد طلب زيت الزيتون">اطلب الزيت</a>
+      </article>
+      <article class="item">
+        <h3>تمر دقلة نور</h3><p>علبة 1 كغ</p>
+        <p class="price">500 دج</p>
+        <a class="wa" href="#" data-msg="أريد طلب التمر">اطلب التمر</a>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>سطيف، الجزائر</footer>
+<a class="float wa" href="#" data-msg="السلام عليكم">واتساب</a>
+
+<script>
+// ضع رقمك هنا بالصيغة الدولية: 213 ثم الرقم بدون الصفر الأول، وبدون + أو مسافات
+const PHONE = "213549232990";
+
+document.querySelectorAll(".wa").forEach(link => {
+  link.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(link.dataset.msg);
+  link.target = "_blank";
+  link.rel = "noopener";
+});
+</script>
+</body>
+</html>
+
+<script>
+// ضع رقمك هنا بالصيغة الدولية: 213 ثم الرقم بدون الصفر الأول، وبدون + أو مسافات
+const PHONE = "213549232990";
+
+document.querySelectorAll(".wa").forEach(link => {
+  link.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(link.dataset.msg);
+  link.target = "_blank";
+  link.rel = "noopener";
+});
+</script>
+</body>
+</html>
