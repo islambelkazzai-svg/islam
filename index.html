@@ -1,107 +1,249 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>دكّان الدار | منتجات طبيعية</title>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
-<style>
-/* 1) الألوان: غيّرها من هنا */
-:root{
-  color-scheme:light;
-  --bg:#f3f6ef; --text:#1d2b1f; --green:#2f5d3a; --gold:#e0a526; --card:#fff; --on-green:#fff;
-}
-@media (prefers-color-scheme:dark){
-  :root{color-scheme:dark; --bg:#121a14; --text:#e8efe4; --green:#8fc49a; --card:#1c271e; --on-green:#10190f;}
-}
-/* 2) الأساسيات */
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
-.wrap{max-width:900px;margin:auto;padding:0 20px}
-h1,h2,.logo{font-family:"El Messiri",Tahoma,serif;line-height:1.4}
-header{padding:20px 0}
-.logo{font-size:1.5rem;color:var(--green)}
-/* 3) الواجهة: القوس هو العنصر المميز */
-.hero{background:var(--green);color:var(--on-green);text-align:center;
-  border-radius:220px 220px 16px 16px;padding:80px 24px 48px}
-.hero h1{font-size:clamp(2rem,7vw,3.2rem);margin-bottom:12px}
-.hero p{max-width:34ch;margin:0 auto 24px}
-.btn{display:inline-block;background:var(--gold);color:#1d2b1f;font-weight:700;
-  text-decoration:none;padding:12px 28px;border-radius:40px}
-.btn:hover{filter:brightness(1.08)}
-.btn:focus-visible,.float:focus-visible{outline:3px solid var(--text);outline-offset:3px}
-/* 4) المنتجات */
-section{padding:48px 0}
-h2{margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.item{background:var(--card);padding:20px;border-radius:14px;border-bottom:4px solid var(--gold)}
-.price{font-weight:700;color:var(--green);margin:8px 0}
-.item a{color:var(--green);font-weight:700}
-footer{text-align:center;padding:24px 20px 96px}
-/* 5) زر واتساب العائم */
-.float{position:fixed;bottom:20px;left:20px;background:#25d366;color:#06240f;
-  font-weight:700;text-decoration:none;padding:12px 20px;border-radius:40px;
-  box-shadow:0 4px 14px #0005}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خيمة اسلام | تاي ومكسرات مع التوصيل</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --accent: #d4a373;
+            --bg: #fdfaf5;
+            --card: #ffffff;
+            --text: #222;
+        }
+        * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            background: var(--primary);
+            color: #fff;
+            padding: 20px 15px;
+            border-radius: 16px;
+            margin-bottom: 18px;
+        }
+        header h1 { margin: 0 0 6px; font-size: 24px; }
+        header p { margin: 0; font-size: 14px; color: #d8f3dc; }
+        .section {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .section h2 {
+            font-size: 17px;
+            color: var(--primary);
+            margin: 0 0 12px;
+            border-bottom: 2px solid var(--bg);
+            padding-bottom: 6px;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            border: 1px solid #e5e5e5;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option:last-child { margin-bottom: 0; }
+        .option:has(input:checked) {
+            border-color: var(--primary);
+            background-color: #f0f7f4;
+        }
+        .option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            accent-color: var(--primary);
+            width: 18px;
+            height: 18px;
+        }
+        .price {
+            font-size: 13px;
+            color: #555;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .input-group {
+            margin-bottom: 10px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+        .input-group input, .input-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+        .total-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 12px;
+            padding: 0 4px;
+        }
+        .btn-whatsapp {
+            width: 100%;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        .btn-whatsapp:active { transform: scale(0.98); }
+    </style>
 </head>
 <body>
 
-<header class="wrap"><div class="logo">دكّان الدار</div></header>
+<div class="container">
+    <header>
+        <h1>🍵 خيمة اسلام</h1>
+        <p>تاي سبيسيال ومكسرات • توصيل سريع للغرف</p>
+    </header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1>خيرات البلاد، من الدار إليك</h1>
-    <p>عسل وزيت زيتون وتمر. اختر ما تحب واطلبه برسالة واحدة.</p>
-    <a class="btn wa" href="#" data-msg="السلام عليكم، أريد الاستفسار عن منتجاتكم">راسلنا على واتساب</a>
-  </div>
-
-  <section>
-    <h2>منتجاتنا</h2>
-    <div class="grid">
-      <article class="item">
-        <h3>عسل طبيعي</h3><p>علبة 500 غ</p>
-        <p class="price">500 دج</p>
-        <a class="wa" href="#" data-msg="أريد طلب العسل الطبيعي">اطلب العسل</a>
-      </article>
-      <article class="item">
-        <h3>زيت زيتون</h3><p>قارورة 1 لتر</p>
-        <p class="price">0000 دج</p>
-        <a class="wa" href="#" data-msg="أريد طلب زيت الزيتون">اطلب الزيت</a>
-      </article>
-      <article class="item">
-        <h3>تمر دقلة نور</h3><p>علبة 1 كغ</p>
-        <p class="price">500 دج</p>
-        <a class="wa" href="#" data-msg="أريد طلب التمر">اطلب التمر</a>
-      </article>
+    <!-- اختيار التاي -->
+    <div class="section">
+        <h2>1. اختر التاي تاعك</h2>
+        <div class="option">
+            <label><input type="radio" name="tea" value="تاي بالنعناع كريستال" data-price="50" checked> تاي بالنعناع كريستال</label>
+            <span class="price">50 دج</span>
+        </div>
+        <div class="option">
+            <label><input type="radio" name="tea" value="تاي بالعسل" data-price="70"> تاي بالعسل</label>
+            <span class="price">70 دج</span>
+        </div>
+        <div class="option">
+            <label><input type="radio" name="tea" value="تاي سبيسيال (حار ومقوّم)" data-price="80"> تاي سبيسيال (حار ومقوّم)</label>
+            <span class="price">80 دج</span>
+        </div>
     </div>
-  </section>
-</main>
 
-<footer>سطيف، الجزائر</footer>
-<a class="float wa" href="#" data-msg="السلام عليكم">واتساب</a>
+    <!-- الإضافات -->
+    <div class="section">
+        <h2>2. زيد معاه (اختياري)</h2>
+        <div class="option">
+            <label><input type="checkbox" name="extra" value="كاوكاو مالح" data-price="50"> كاوكاو مالح</label>
+            <span class="price">+50 دج</span>
+        </div>
+        <div class="option">
+            <label><input type="checkbox" name="extra" value="مكسرات مشكّلة (لوز/جوز/فستق)" data-price="150"> مكسرات مشكّلة (لوز، جوز، فستق)</label>
+            <span class="price">+150 دج</span>
+        </div>
+        <div class="option">
+            <label><input type="checkbox" name="extra" value="حلوة الترك" data-price="40"> حلوة الترك</label>
+            <span class="price">+40 دج</span>
+        </div>
+    </div>
+
+    <!-- معلومات التوصيل -->
+    <div class="section">
+        <h2>3. وين نوصلوهالك؟</h2>
+        <div class="input-group">
+            <label>البلوك / الجناح</label>
+            <input type="text" id="block" placeholder="مثال: بلوك B">
+        </div>
+        <div class="input-group">
+            <label>رقم الغرفة</label>
+            <input type="text" id="room" placeholder="مثال: 204">
+        </div>
+        <div class="input-group">
+            <label>ملاحظة (اختياري)</label>
+            <textarea id="note" rows="2" placeholder="مثلاً: بلا سكر، ولا سكر خفيف..."></textarea>
+        </div>
+    </div>
+
+    <div class="total-box">
+        <span>المجموع التقريبي:</span>
+        <span id="total">50 دج</span>
+    </div>
+
+    <button class="btn-whatsapp" onclick="sendOrder()">
+        <span>أطلب الآن عبر واتساب</span>
+    </button>
+</div>
 
 <script>
-// ضع رقمك هنا بالصيغة الدولية: 213 ثم الرقم بدون الصفر الأول، وبدون + أو مسافات
-const PHONE = "213549232990";
+    const totalEl = document.getElementById('total');
+    const inputs = document.querySelectorAll('input[name="tea"], input[name="extra"]');
 
-document.querySelectorAll(".wa").forEach(link => {
-  link.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(link.dataset.msg);
-  link.target = "_blank";
-  link.rel = "noopener";
-});
+    function calculateTotal() {
+        let total = 0;
+        const selectedTea = document.querySelector('input[name="tea"]:checked');
+        if (selectedTea) total += parseInt(selectedTea.dataset.price);
+
+        document.querySelectorAll('input[name="extra"]:checked').forEach(el => {
+            total += parseInt(el.dataset.price);
+        });
+
+        totalEl.textContent = total + ' دج';
+        return total;
+    }
+
+    inputs.forEach(input => input.addEventListener('change', calculateTotal));
+
+    function sendOrder() {
+        const tea = document.querySelector('input[name="tea"]:checked').value;
+        const extras = Array.from(document.querySelectorAll('input[name="extra"]:checked'))
+                            .map(el => el.value);
+        const block = document.getElementById('block').value.trim();
+        const room = document.getElementById('room').value.trim();
+        const note = document.getElementById('note').value.trim();
+        const total = calculateTotal();
+
+        if (!room) {
+            alert('من فضلك اكتب رقم الغرفة باش نعرفو وين نوصلو الطلبية!');
+            return;
+        }
+
+        let message = `السلام عليكم، حاب نطلب من *خيمة اسلام*:%0A`;
+        message += `🍵 *التاي:* ${tea}%0A`;
+        message += `🥜 *الإضافات:* ${extras.length ? extras.join(' + ') : 'بدون إضافات'}%0A`;
+        message += `🏠 *المكان:* ${block ? block + ' - ' : ''}غرفة ${room}%0A`;
+        if (note) message += `📝 *ملاحظة:* ${note}%0A`;
+        message += `💰 *المجموع:* ${total} دج`;
+
+        const phone = '213549232990';
+        window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    }
+
+    calculateTotal();
 </script>
+
 </body>
 </html>
 
-<script>
-// ضع رقمك هنا بالصيغة الدولية: 213 ثم الرقم بدون الصفر الأول، وبدون + أو مسافات
-const PHONE = "213549232990";
-
-document.querySelectorAll(".wa").forEach(link => {
-  link.href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(link.dataset.msg);
-  link.target = "_blank";
-  link.rel = "noopener";
-});
-</script>
-</body>
-</html>
