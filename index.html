@@ -297,6 +297,75 @@
             z-index: 99;
         }
         .toast.show { opacity: 1; }
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 120;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-card {
+            width: 100%;
+            max-width: 370px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 18px 16px;
+            text-align: center;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.24);
+        }
+        .qr-poster-preview {
+            background: linear-gradient(160deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border-radius: 14px;
+            padding: 16px 14px;
+            margin-bottom: 14px;
+        }
+        .qr-poster-preview h3 { margin: 0 0 4px; font-size: 20px; }
+        .qr-poster-preview p { margin: 0 0 12px; font-size: 12px; color: #d8f3dc; }
+        .qr-white-frame {
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 214px;
+        }
+        .qr-caption {
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #edf7f0;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-save-qr {
+            flex: 1;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 11px;
+            padding: 11px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .btn-close-qr {
+            background: #eef2f0;
+            color: var(--text);
+            border: none;
+            border-radius: 11px;
+            padding: 11px 14px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -306,6 +375,7 @@
         <div class="header-actions">
             <button type="button" class="action-pill" onclick="copyMenuLink()">📋 نسخ الرابط</button>
             <a class="action-pill" id="share-wa-link" target="_blank" rel="noopener">📤 مشاركة واتساب</a>
+            <button type="button" class="action-pill" onclick="openQrModal()">📷 بطاقة QR</button>
         </div>
         <h1>🍵 خيمة عبد الله</h1>
         <p>تاي ومكسرات • توصيل سريع للغرف</p>
@@ -408,6 +478,24 @@
     </div>
 </div>
 
+<!-- نافذة بطاقة QR -->
+<div class="modal-backdrop" id="qr-modal" onclick="closeQrOnBackdrop(event)">
+    <div class="modal-card">
+        <div class="qr-poster-preview">
+            <h3>🍵 خيمة عبد الله</h3>
+            <p>اسكاني واطلب للغرفة مباشرة</p>
+            <div class="qr-white-frame">
+                <div id="qr-box"></div>
+            </div>
+            <div class="qr-caption">أوقات العمل: يومياً مساءً</div>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn-save-qr" onclick="downloadQrPoster()">حفظ البطاقة PNG</button>
+            <button type="button" class="btn-close-qr" onclick="closeQrModal()">إغلاق</button>
+        </div>
+    </div>
+</div>
+
 <div class="sticky-bar">
     <div class="sticky-inner">
         <div class="sticky-total" id="sticky-total">المجموع: 0 دج</div>
@@ -417,6 +505,7 @@
 
 <div class="toast" id="toast">تم نسخ الرابط</div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
     const MENU_CONFIG = {
         hoursLabel: 'أوقات العمل: يومياً مساءً حسب الجولات في الإقامة',
@@ -425,10 +514,10 @@
     };
 
     const teas = [
-        { id: 'tea-normal', name: 'عادي', price: 50 },
-        { id: 'tea-honey', name: 'عسل', price: 60 },
-        { id: 'tea-peanut-honey', name: 'كاوكاو معسل', price: 80 },
-        { id: 'tea-mint', name: 'نعناع', price: 60 }
+        { id: 'tea-normal', name: 'تاي عادي', price: 50 },
+        { id: 'tea-honey', name: 'تاي بالعسل', price: 60 },
+        { id: 'tea-peanut-honey', name: 'تاع بكاوكاو معسل', price: 80 },
+        { id: 'tea-mint', name: 'تاي بالنعناع', price: 60 }
     ];
 
     const saltyPrices = [30, 40, 50, 60, 70, 80, 90, 100, 150];
@@ -442,8 +531,109 @@
         smoked: new Set()
     };
 
+    let qrRenderedFor = '';
+
     function getCleanUrl() {
         return window.location.href.split('?')[0];
+    }
+
+    function openQrModal() {
+        const url = getCleanUrl();
+        const modal = document.getElementById('qr-modal');
+        const box = document.getElementById('qr-box');
+        modal.classList.add('open');
+
+        if (typeof QRCode === 'undefined') {
+            box.innerHTML = '<span style="color:#b02a37;font-size:13px;">تعذّر تحميل مولّد QR (تأكد من الاتصال بالإنترنت).</span>';
+            return;
+        }
+
+        if (qrRenderedFor !== url) {
+            box.innerHTML = '';
+            new QRCode(box, {
+                text: url,
+                width: 190,
+                height: 190,
+                colorDark: '#102a1f',
+                colorLight: '#ffffff',
+                correctLevel: QRCode.CorrectLevel.M
+            });
+            qrRenderedFor = url;
+        }
+    }
+
+    function closeQrModal() {
+        document.getElementById('qr-modal').classList.remove('open');
+    }
+
+    function closeQrOnBackdrop(e) {
+        if (e.target.id === 'qr-modal') closeQrModal();
+    }
+
+    function downloadQrPoster() {
+        const box = document.getElementById('qr-box');
+        const img = box.querySelector('img');
+        const canvas = box.querySelector('canvas');
+        const qrSrc = img && img.src ? img.src : (canvas ? canvas.toDataURL('image/png') : '');
+
+        if (!qrSrc) {
+            showToast('الـ QR غير جاهز بعد');
+            return;
+        }
+
+        const qrImg = new Image();
+        qrImg.crossOrigin = 'anonymous';
+        qrImg.onload = () => {
+            const poster = document.createElement('canvas');
+            poster.width = 640;
+            poster.height = 820;
+            const ctx = poster.getContext('2d');
+
+            // خلفية خضراء داكنة للبطاقة
+            const grad = ctx.createLinearGradient(0, 0, 640, 820);
+            grad.addColorStop(0, '#1b4332');
+            grad.addColorStop(1, '#102a1f');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 640, 820);
+
+            // إطار داخلي خفيف
+            ctx.strokeStyle = 'rgba(212, 163, 115, 0.55)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(28, 28, 584, 764);
+
+            // العنوان
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'center';
+            ctx.font = 'bold 54px system-ui, sans-serif';
+            ctx.fillText('🍵 خيمة عبد الله', 320, 128);
+
+            ctx.fillStyle = '#d8f3dc';
+            ctx.font = '28px system-ui, sans-serif';
+            ctx.fillText('اسكاني واطلب للغرفة مباشرة', 320, 182);
+
+            // صندوق أبيض للـ QR
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(145, 228, 350, 350);
+            ctx.drawImage(qrImg, 170, 253, 300, 300);
+
+            // أوقات العمل والرابط
+            ctx.fillStyle = '#edf7f0';
+            ctx.font = 'bold 26px system-ui, sans-serif';
+            ctx.fillText('أوقات العمل: يومياً مساءً حسب الجولات', 320, 648);
+
+            ctx.fillStyle = '#d4a373';
+            ctx.font = '21px system-ui, sans-serif';
+            ctx.fillText(getCleanUrl(), 320, 706);
+
+            const link = document.createElement('a');
+            link.href = poster.toDataURL('image/png');
+            link.download = 'khayma-abdallah-poster.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم حفظ بطاقة QR');
+        };
+        qrImg.src = qrSrc;
     }
 
     function applyConfig() {
