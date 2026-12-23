@@ -193,6 +193,20 @@
             background: #fff;
             color: var(--text);
         }
+        .input-group textarea::placeholder {
+            color: #9aa59f;
+            font-size: 13px;
+        }
+        .payment-tag {
+            display: inline-block;
+            background: #eef6f1;
+            color: var(--primary);
+            border: 1px solid #c6ddd0;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-size: 13.5px;
+            font-weight: 800;
+        }
         .summary-box {
             background: var(--card);
             border: 1.5px solid var(--primary);
@@ -298,90 +312,89 @@
         <div class="hours-bar" id="hours-text">أوقات العمل: يومياً مساءً حسب الجولات في الإقامة</div>
     </header>
 
-    <!-- 1. أنواع التاي -->
+    <!-- 1. التاي -->
     <div class="section">
         <div class="section-head">
-            <h2>1. أنواع التاي والكمية</h2>
-            <button type="button" class="reset-btn" onclick="resetOrder()">تصفير الكل</button>
+            <h2>🍵 التاي</h2>
+            <button type="button" class="reset-btn" onclick="resetOrder()">تصفير</button>
         </div>
         <div id="tea-list"></div>
     </div>
 
-    <!-- 2. الإضافات -->
+    <!-- 2. الكاوكاو -->
     <div class="section">
         <div class="section-head">
-            <h2>2. الإضافات (اختياري)</h2>
+            <h2>🥜 الكاوكاو</h2>
         </div>
 
         <div class="extra-group">
-            <div class="extra-title">🥜 كاوكاو مالح</div>
+            <div class="extra-title">مالح</div>
             <div class="chips" id="salty-chips"></div>
         </div>
 
         <div class="extra-group">
-            <div class="extra-title">🔥 كاوكاو مدخن</div>
+            <div class="extra-title">مدخن</div>
             <div class="chips" id="smoked-chips"></div>
         </div>
 
-        <div class="selected-extras" id="extras-summary">الإضافات المختارة: لا يوجد</div>
+        <div class="selected-extras" id="extras-summary">الكاوكاو: لا يوجد</div>
     </div>
 
     <!-- 3. المكان والدفع -->
     <div class="section">
         <div class="section-head">
-            <h2>3. وين نوصلوهالك؟</h2>
+            <h2>📍 التوصيل</h2>
         </div>
 
         <div class="input-group">
-            <label>اختيار سريع للبلوك / الجناح</label>
+            <label>البلوك</label>
             <div class="chips" id="block-chips" style="margin-bottom: 8px;"></div>
-            <input type="text" id="block" placeholder="أو اكتب البلوك يدوياً (مثال: بلوك A)">
+            <input type="text" id="block" placeholder="أو اكتب البلوك يدوياً">
         </div>
 
         <div class="input-group">
-            <label>رقم الغرفة *</label>
+            <label>الغرفة *</label>
             <input type="text" id="room" placeholder="مثال: 200">
         </div>
 
         <div class="input-group">
-            <label>طريقة الدفع</label>
-            <select id="payment">
-                <option value="نقداً عند الاستلام">نقداً عند الاستلام</option>
-            </select>
+            <label>الدفع</label>
+            <div class="payment-tag">نقداً</div>
+            <input type="hidden" id="payment" value="نقداً">
         </div>
 
         <div class="input-group">
-            <label>الصرف / الفكة (اختياري)</label>
+            <label>الصرف</label>
             <select id="change-needed">
-                <option value="مبلغ مضبوط">مبلغ مضبوط (لا أحتاج صرفاً)</option>
-                <option value="صرف ورقة 1000 دج">أحتاج صرف ورقة 1000 دج</option>
-                <option value="صرف ورقة 2000 دج">أحتاج صرف ورقة 2000 دج</option>
+                <option value="مضبوط">مضبوط</option>
+                <option value="1000 دج">1000 دج</option>
+                <option value="2000 دج">2000 دج</option>
             </select>
         </div>
 
         <div class="input-group">
-            <label>رقم هاتف (اختياري)</label>
-            <input type="tel" id="phone-client" placeholder="مثال: 0550... لتسهيل التواصل">
+            <label>الهاتف (اختياري)</label>
+            <input type="tel" id="phone-client" placeholder="0550...">
         </div>
 
         <div class="input-group">
-            <label>ملاحظة (اختياري)</label>
-            <textarea id="note" rows="2" placeholder="مثلاً: سكر، ولا سكر خفيف..."></textarea>
+            <label>ملاحظة</label>
+            <textarea id="note" rows="2" placeholder="اكتب أي شيء"></textarea>
         </div>
     </div>
 
     <!-- الملخص والإرسال -->
     <div class="summary-box">
         <div class="summary-line">
-            <span>مجموع التاي:</span>
+            <span>التاي:</span>
             <span id="tea-subtotal">0 دج</span>
         </div>
         <div class="summary-line">
-            <span>مجموع الإضافات:</span>
+            <span>الكاوكاو:</span>
             <span id="extras-subtotal">0 دج</span>
         </div>
         <div class="total-line">
-            <span>المجموع الكلي:</span>
+            <span>المجموع:</span>
             <span id="total">0 دج</span>
         </div>
     </div>
@@ -391,18 +404,18 @@
     </button>
 
     <div class="install-tip">
-        نصيحة: من قائمة المتصفح اختر <strong>إضافة إلى الشاشة الرئيسية</strong> للوصول السريع.
+        من قائمة المتصفح اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.
     </div>
 </div>
 
 <div class="sticky-bar">
     <div class="sticky-inner">
         <div class="sticky-total" id="sticky-total">المجموع: 0 دج</div>
-        <button type="button" class="sticky-btn" onclick="sendOrder()">إرسال الطلبية</button>
+        <button type="button" class="sticky-btn" onclick="sendOrder()">إرسال</button>
     </div>
 </div>
 
-<div class="toast" id="toast">تم نسخ رابط المنيو</div>
+<div class="toast" id="toast">تم نسخ الرابط</div>
 
 <script>
     const MENU_CONFIG = {
@@ -412,14 +425,14 @@
     };
 
     const teas = [
-        { id: 'tea-normal', name: 'تاي عادي', price: 50 },
-        { id: 'tea-honey', name: 'تاي بالعسل', price: 60 },
-        { id: 'tea-peanut-honey', name: 'تاي مع كاوكاو معسل', price: 80 },
-        { id: 'tea-mint', name: 'تاي بالنعناع', price: 60 }
+        { id: 'tea-normal', name: 'عادي', price: 50 },
+        { id: 'tea-honey', name: 'عسل', price: 60 },
+        { id: 'tea-peanut-honey', name: 'كاوكاو معسل', price: 80 },
+        { id: 'tea-mint', name: 'نعناع', price: 60 }
     ];
 
     const saltyPrices = [30, 40, 50, 60, 70, 80, 90, 100, 150];
-    const smokedPrices = [50, 100];
+    const smokedPrices = [50, 100, 150];
 
     const teaQty = {};
     teas.forEach(t => teaQty[t.id] = 0);
@@ -436,7 +449,7 @@
     function applyConfig() {
         document.getElementById('hours-text').textContent = MENU_CONFIG.hoursLabel;
 
-        const shareText = encodeURIComponent(`منيو خيمة عبد الله (تاي ومكسرات مع التوصيل للغرف): ${getCleanUrl()}`);
+        const shareText = encodeURIComponent(`خيمة عبد الله: ${getCleanUrl()}`);
         document.getElementById('share-wa-link').href = `https://wa.me/?text=${shareText}`;
 
         const blockChips = document.getElementById('block-chips');
@@ -449,4 +462,230 @@
 
     function loadSavedCustomerInfo() {
         try {
-            const saved =
+            const saved = JSON.parse(localStorage.getItem('khayma_abdallah_customer') || '{}');
+            if (saved.block) {
+                document.getElementById('block').value = saved.block;
+                document.querySelectorAll('#block-chips .chip').forEach(c => {
+                    if (c.textContent.trim() === saved.block) c.classList.add('active');
+                });
+            }
+            if (saved.room) document.getElementById('room').value = saved.room;
+            if (saved.phone) document.getElementById('phone-client').value = saved.phone;
+        } catch (_) {}
+    }
+
+    function saveCustomerInfo() {
+        try {
+            localStorage.setItem('khayma_abdallah_customer', JSON.stringify({
+                block: document.getElementById('block').value.trim(),
+                room: document.getElementById('room').value.trim(),
+                phone: document.getElementById('phone-client').value.trim()
+            }));
+        } catch (_) {}
+    }
+
+    function selectBlock(blockName, btn) {
+        document.getElementById('block').value = blockName;
+        document.querySelectorAll('#block-chips .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        saveCustomerInfo();
+    }
+
+    function renderTeas() {
+        const container = document.getElementById('tea-list');
+        container.innerHTML = teas.map(t => `
+            <div class="item-row">
+                <div class="item-info">
+                    <span class="item-name">${t.name}</span>
+                    <span class="item-price">${t.price} دج</span>
+                </div>
+                <div class="qty-box">
+                    <button type="button" class="qty-btn" onclick="changeTeaQty('${t.id}', -1)">-</button>
+                    <span class="qty-val" id="qty-${t.id}">0</span>
+                    <button type="button" class="qty-btn" onclick="changeTeaQty('${t.id}', 1)">+</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderChips(containerId, prices, groupKey, labelPrefix) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = prices.map(p => `
+            <button type="button" class="chip" data-price="${p}" onclick="toggleExtra('${groupKey}', ${p}, this)">
+                ${labelPrefix} ${p} دج
+            </button>
+        `).join('');
+    }
+
+    function changeTeaQty(id, delta) {
+        teaQty[id] = Math.max(0, teaQty[id] + delta);
+        document.getElementById('qty-' + id).textContent = teaQty[id];
+        updateTotals();
+    }
+
+    function toggleExtra(groupKey, price, btn) {
+        const set = selectedExtras[groupKey];
+        if (set.has(price)) {
+            set.delete(price);
+            btn.classList.remove('active');
+        } else {
+            set.add(price);
+            btn.classList.add('active');
+        }
+        updateTotals();
+    }
+
+    function getExtrasList() {
+        const list = [];
+        Array.from(selectedExtras.salty).sort((a, b) => a - b).forEach(p => {
+            list.push({ name: `مالح (${p} دج)`, price: p });
+        });
+        Array.from(selectedExtras.smoked).sort((a, b) => a - b).forEach(p => {
+            list.push({ name: `مدخن (${p} دج)`, price: p });
+        });
+        return list;
+    }
+
+    function updateTotals() {
+        let teaSubtotal = 0;
+        teas.forEach(t => {
+            teaSubtotal += teaQty[t.id] * t.price;
+        });
+
+        const extras = getExtrasList();
+        const extrasSubtotal = extras.reduce((sum, e) => sum + e.price, 0);
+        const total = teaSubtotal + extrasSubtotal;
+
+        document.getElementById('extras-summary').textContent = extras.length
+            ? 'الكاوكاو: ' + extras.map(e => e.name).join(' | ')
+            : 'الكاوكاو: لا يوجد';
+
+        document.getElementById('tea-subtotal').textContent = teaSubtotal + ' دج';
+        document.getElementById('extras-subtotal').textContent = extrasSubtotal + ' دج';
+        document.getElementById('total').textContent = total + ' دج';
+        document.getElementById('sticky-total').textContent = 'المجموع: ' + total + ' دج';
+
+        return { teaSubtotal, extrasSubtotal, total };
+    }
+
+    function resetOrder() {
+        teas.forEach(t => {
+            teaQty[t.id] = 0;
+            const el = document.getElementById('qty-' + t.id);
+            if (el) el.textContent = '0';
+        });
+        selectedExtras.salty.clear();
+        selectedExtras.smoked.clear();
+        document.querySelectorAll('#salty-chips .chip, #smoked-chips .chip, #block-chips .chip')
+            .forEach(c => c.classList.remove('active'));
+        document.getElementById('block').value = '';
+        document.getElementById('room').value = '';
+        document.getElementById('change-needed').value = 'مضبوط';
+        document.getElementById('phone-client').value = '';
+        document.getElementById('note').value = '';
+        try { localStorage.removeItem('khayma_abdallah_customer'); } catch (_) {}
+        updateTotals();
+        showToast('تم التصفير');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    async function copyMenuLink() {
+        const url = getCleanUrl();
+        if (navigator.clipboard) {
+            try {
+                await navigator.clipboard.writeText(url);
+                showToast('تم نسخ الرابط');
+                return;
+            } catch (_) {}
+        }
+        if (navigator.share) {
+            try { await navigator.share({ title: 'خيمة عبد الله', url }); } catch (_) {}
+        }
+    }
+
+    function generateOrderCode() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const rnd = Math.floor(10 + Math.random() * 89);
+        return `KH-${hh}${mm}-${rnd}`;
+    }
+
+    function sendOrder() {
+        const chosenTeas = teas.filter(t => teaQty[t.id] > 0);
+        const extras = getExtrasList();
+        const block = document.getElementById('block').value.trim();
+        const room = document.getElementById('room').value.trim();
+        const payment = document.getElementById('payment').value;
+        const changeNeeded = document.getElementById('change-needed').value;
+        const phoneClient = document.getElementById('phone-client').value.trim();
+        const note = document.getElementById('note').value.trim();
+        const { teaSubtotal, extrasSubtotal, total } = updateTotals();
+
+        if (chosenTeas.length === 0 && extras.length === 0) {
+            alert('اختار تاي أو كاوكاو أولاً.');
+            return;
+        }
+        if (!room) {
+            alert('اكتب رقم الغرفة.');
+            return;
+        }
+
+        saveCustomerInfo();
+        const orderCode = generateOrderCode();
+        const nowTime = new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+
+        let message = `━━━━━━━━━━━━━━%0A`;
+        message += `🍵 *خيمة عبد الله*%0A`;
+        message += `🧾 *الطلبية:* ${orderCode}%0A`;
+        message += `🕒 *الوقت:* ${nowTime}%0A`;
+        message += `━━━━━━━━━━━━━━%0A`;
+
+        if (chosenTeas.length) {
+            message += `🍵 *التاي (${teaSubtotal} دج):*%0A`;
+            chosenTeas.forEach(t => {
+                message += `  • ${t.name} ×${teaQty[t.id]} (${t.price * teaQty[t.id]} دج)%0A`;
+            });
+        }
+
+        if (extras.length) {
+            message += `🥜 *الكاوكاو (${extrasSubtotal} دج):*%0A`;
+            extras.forEach(e => {
+                message += `  • ${e.name}%0A`;
+            });
+        }
+
+        message += `━━━━━━━━━━━━━━%0A`;
+        message += `📍 *المكان:* ${block ? block + ' - ' : ''}غرفة ${room}%0A`;
+        message += `💳 *الدفع:* ${payment}%0A`;
+        message += `💵 *الصرف:* ${changeNeeded}%0A`;
+        if (phoneClient) message += `📞 *الهاتف:* ${phoneClient}%0A`;
+        if (note) message += `📝 *ملاحظة:* ${note}%0A`;
+        message += `━━━━━━━━━━━━━━%0A`;
+        message += `💰 *المجموع: ${total} دج*`;
+
+        window.open(`https://wa.me/${MENU_CONFIG.whatsappPhone}?text=${message}`, '_blank');
+    }
+
+    ['block', 'room', 'phone-client'].forEach(id => {
+        document.addEventListener('DOMContentLoaded', () => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('change', saveCustomerInfo);
+        });
+    });
+
+    applyConfig();
+    renderTeas();
+    renderChips('salty-chips', saltyPrices, 'salty', 'مالح');
+    renderChips('smoked-chips', smokedPrices, 'smoked', 'مدخن');
+    updateTotals();
+</script>
+
+</body>
+</html>
