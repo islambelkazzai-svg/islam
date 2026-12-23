@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>خيمة اسلام | تاي ومكسرات مع التوصيل</title>
+    <title>خيمة عبد الله | تاي ومكسرات مع التوصيل</title>
     <style>
         :root {
             --primary: #1b4332;
-            --primary-dark: #123023;
+            --primary-dark: #102a1f;
             --accent: #d4a373;
-            --bg: #f6f3ec;
+            --bg: #f4f1ea;
             --card: #ffffff;
-            --text: #1f2421;
-            --muted: #5c6660;
-            --border: #e2e6e3;
+            --text: #1c221f;
+            --muted: #58635d;
+            --border: #dfe5e1;
             --success: #25D366;
         }
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -21,64 +21,49 @@
             background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 14px;
+            padding: 14px 14px 96px;
             line-height: 1.5;
         }
         .container {
             max-width: 540px;
-            margin: 0 auto 28px;
+            margin: 0 auto;
         }
         header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: #fff;
             padding: 20px 16px;
             border-radius: 18px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             box-shadow: 0 8px 20px rgba(27, 67, 50, 0.16);
         }
-        .header-top {
+        .header-actions {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
             gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(255,255,255,0.14);
-            border: 1px solid rgba(255,255,255,0.22);
-            padding: 5px 10px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #52b788;
-        }
-        .share-btn {
+        .action-pill {
             background: rgba(255,255,255,0.16);
             color: #fff;
-            border: 1px solid rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.26);
             border-radius: 10px;
-            padding: 6px 11px;
-            font-size: 12px;
+            padding: 6px 12px;
+            font-size: 12.5px;
             font-weight: 700;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
-        .share-btn:active { transform: scale(0.97); }
+        .action-pill:active { transform: scale(0.97); }
         header h1 { margin: 0 0 4px; font-size: 24px; }
         header p { margin: 0; font-size: 13px; color: #d8f3dc; }
         .hours-bar {
             margin-top: 12px;
             padding-top: 10px;
             border-top: 1px solid rgba(255,255,255,0.16);
-            font-size: 12px;
+            font-size: 12.5px;
             color: #edf7f0;
         }
         .section {
@@ -245,6 +230,36 @@
             box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
         }
         .btn-whatsapp:active { transform: scale(0.99); }
+        .sticky-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid var(--border);
+            padding: 10px 14px;
+            z-index: 50;
+        }
+        .sticky-inner {
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .sticky-total { font-size: 15px; font-weight: 800; color: var(--primary); }
+        .sticky-btn {
+            background: var(--success);
+            color: #fff;
+            border: none;
+            border-radius: 11px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+        }
         .install-tip {
             text-align: center;
             font-size: 12px;
@@ -253,10 +268,10 @@
         }
         .toast {
             position: fixed;
-            bottom: 18px;
+            bottom: 74px;
             left: 50%;
             transform: translateX(-50%);
-            background: #123023;
+            background: #102a1f;
             color: #fff;
             padding: 9px 16px;
             border-radius: 999px;
@@ -274,16 +289,13 @@
 
 <div class="container">
     <header>
-        <div class="header-top">
-            <div class="status-badge">
-                <span class="dot" id="status-dot"></span>
-                <span id="status-text">مفتوح للتوصيل الآن</span>
-            </div>
-            <button type="button" class="share-btn" onclick="shareMenu()">مشاركة الرابط</button>
+        <div class="header-actions">
+            <button type="button" class="action-pill" onclick="copyMenuLink()">📋 نسخ الرابط</button>
+            <a class="action-pill" id="share-wa-link" target="_blank" rel="noopener">📤 مشاركة واتساب</a>
         </div>
-        <h1>🍵 خيمة اسلام</h1>
+        <h1>🍵 خيمة عبد الله</h1>
         <p>تاي ومكسرات • توصيل سريع للغرف</p>
-        <div class="hours-bar" id="hours-text">أوقات التوصيل: يومياً مساءً حسب الجولات (الحد الأدنى للطلبية حسب التوفر)</div>
+        <div class="hours-bar" id="hours-text">أوقات العمل: يومياً مساءً حسب الجولات في الإقامة</div>
     </header>
 
     <!-- 1. أنواع التاي -->
@@ -335,7 +347,6 @@
             <label>طريقة الدفع</label>
             <select id="payment">
                 <option value="نقداً عند الاستلام">نقداً عند الاستلام</option>
-                <option value="بريدي موب (BaridiMob)">بريدي موب (BaridiMob)</option>
             </select>
         </div>
 
@@ -375,14 +386,19 @@
     </div>
 </div>
 
+<div class="sticky-bar">
+    <div class="sticky-inner">
+        <div class="sticky-total" id="sticky-total">المجموع: 0 دج</div>
+        <button type="button" class="sticky-btn" onclick="sendOrder()">إرسال الطلبية</button>
+    </div>
+</div>
+
 <div class="toast" id="toast">تم نسخ رابط المنيو</div>
 
 <script>
-    // إعدادات سريعة قابلة للتعديل
     const MENU_CONFIG = {
-        isOpen: true,
-        hoursLabel: 'أوقات التوصيل: يومياً مساءً حسب الجولات في الإقامة',
-        blocks: ['بلوك A', 'بلوك B', 'بلوك C', 'بلوك D', 'بلوك E'],
+        hoursLabel: 'أوقات العمل: يومياً مساءً حسب الجولات في الإقامة',
+        blocks: ['بلوك A', 'بلوك B', 'بلوك C'],
         whatsappPhone: '213549232990'
     };
 
@@ -390,7 +406,7 @@
         { id: 'tea-normal', name: 'تاي عادي', price: 50 },
         { id: 'tea-honey', name: 'تاي بالعسل', price: 60 },
         { id: 'tea-peanut-honey', name: 'تاي مع كاوكاو معسل', price: 80 },
-        { id: 'tea-mint', name: 'تاي بالنعناع', price: 70 }
+        { id: 'tea-mint', name: 'تاي بالنعناع', price: 60 }
     ];
 
     const saltyPrices = [30, 40, 50, 60, 70, 80, 90, 100, 150];
@@ -404,30 +420,53 @@
         smoked: new Set()
     };
 
-    function applyConfig() {
-        const dot = document.getElementById('status-dot');
-        const text = document.getElementById('status-text');
-        const hours = document.getElementById('hours-text');
+    function getCleanUrl() {
+        return window.location.href.split('?')[0];
+    }
 
-        hours.textContent = MENU_CONFIG.hoursLabel;
-        if (MENU_CONFIG.isOpen) {
-            dot.style.background = '#52b788';
-            text.textContent = 'مفتوح للتوصيل الآن';
-        } else {
-            dot.style.background = '#ff6b6b';
-            text.textContent = 'مغلق مؤقتاً';
-        }
+    function applyConfig() {
+        document.getElementById('hours-text').textContent = MENU_CONFIG.hoursLabel;
+
+        const shareText = encodeURIComponent(`منيو خيمة عبد الله (تاي ومكسرات مع التوصيل للغرف): ${getCleanUrl()}`);
+        document.getElementById('share-wa-link').href = `https://wa.me/?text=${shareText}`;
 
         const blockChips = document.getElementById('block-chips');
         blockChips.innerHTML = MENU_CONFIG.blocks.map(b => `
             <button type="button" class="chip" onclick="selectBlock('${b}', this)">${b}</button>
         `).join('');
+
+        loadSavedCustomerInfo();
+    }
+
+    function loadSavedCustomerInfo() {
+        try {
+            const saved = JSON.parse(localStorage.getItem('khayma_abdallah_customer') || '{}');
+            if (saved.block) {
+                document.getElementById('block').value = saved.block;
+                document.querySelectorAll('#block-chips .chip').forEach(c => {
+                    if (c.textContent.trim() === saved.block) c.classList.add('active');
+                });
+            }
+            if (saved.room) document.getElementById('room').value = saved.room;
+            if (saved.phone) document.getElementById('phone-client').value = saved.phone;
+        } catch (_) {}
+    }
+
+    function saveCustomerInfo() {
+        try {
+            localStorage.setItem('khayma_abdallah_customer', JSON.stringify({
+                block: document.getElementById('block').value.trim(),
+                room: document.getElementById('room').value.trim(),
+                phone: document.getElementById('phone-client').value.trim()
+            }));
+        } catch (_) {}
     }
 
     function selectBlock(blockName, btn) {
         document.getElementById('block').value = blockName;
         document.querySelectorAll('#block-chips .chip').forEach(c => c.classList.remove('active'));
         btn.classList.add('active');
+        saveCustomerInfo();
     }
 
     function renderTeas() {
@@ -502,6 +541,7 @@
         document.getElementById('tea-subtotal').textContent = teaSubtotal + ' دج';
         document.getElementById('extras-subtotal').textContent = extrasSubtotal + ' دج';
         document.getElementById('total').textContent = total + ' دج';
+        document.getElementById('sticky-total').textContent = 'المجموع: ' + total + ' دج';
 
         return { teaSubtotal, extrasSubtotal, total };
     }
@@ -520,6 +560,7 @@
         document.getElementById('room').value = '';
         document.getElementById('phone-client').value = '';
         document.getElementById('note').value = '';
+        try { localStorage.removeItem('khayma_abdallah_customer'); } catch (_) {}
         updateTotals();
         showToast('تم تصفير الطلبية');
     }
@@ -531,26 +572,21 @@
         setTimeout(() => toast.classList.remove('show'), 2000);
     }
 
-    async function shareMenu() {
-        const url = window.location.href.split('?')[0];
-        if (navigator.share) {
+    async function copyMenuLink() {
+        const url = getCleanUrl();
+        if (navigator.clipboard) {
             try {
-                await navigator.share({ title: 'خيمة اسلام', url });
+                await navigator.clipboard.writeText(url);
+                showToast('تم نسخ رابط المنيو');
                 return;
             } catch (_) {}
         }
-        if (navigator.clipboard) {
-            await navigator.clipboard.writeText(url);
-            showToast('تم نسخ رابط المنيو');
+        if (navigator.share) {
+            try { await navigator.share({ title: 'خيمة عبد الله', url }); } catch (_) {}
         }
     }
 
     function sendOrder() {
-        if (!MENU_CONFIG.isOpen) {
-            const ok = confirm('الخيمة راهي مغلقة مؤقتاً، تحب تبعث الطلبية كحجز مسبق؟');
-            if (!ok) return;
-        }
-
         const chosenTeas = teas.filter(t => teaQty[t.id] > 0);
         const extras = getExtrasList();
         const block = document.getElementById('block').value.trim();
@@ -569,9 +605,10 @@
             return;
         }
 
+        saveCustomerInfo();
         const nowTime = new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
 
-        let message = `السلام عليكم، طلبية جديدة من *خيمة اسلام*:%0A`;
+        let message = `السلام عليكم، طلبية جديدة من *خيمة عبد الله*:%0A`;
         message += `🕒 *الوقت:* ${nowTime}%0A`;
 
         if (chosenTeas.length) {
@@ -590,6 +627,13 @@
 
         window.open(`https://wa.me/${MENU_CONFIG.whatsappPhone}?text=${message}`, '_blank');
     }
+
+    ['block', 'room', 'phone-client'].forEach(id => {
+        document.addEventListener('DOMContentLoaded', () => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('change', saveCustomerInfo);
+        });
+    });
 
     applyConfig();
     renderTeas();
