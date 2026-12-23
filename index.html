@@ -7,66 +7,126 @@
     <style>
         :root {
             --primary: #1b4332;
+            --primary-dark: #123023;
             --accent: #d4a373;
-            --bg: #fdfaf5;
+            --bg: #f6f3ec;
             --card: #ffffff;
-            --text: #222;
+            --text: #1f2421;
+            --muted: #5c6660;
+            --border: #e2e6e3;
+            --success: #25D366;
         }
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
         body {
-            background-color: var(--bg);
+            background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 16px;
+            padding: 14px;
             line-height: 1.5;
         }
         .container {
-            max-width: 520px;
-            margin: 0 auto;
+            max-width: 540px;
+            margin: 0 auto 28px;
         }
         header {
-            text-align: center;
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: #fff;
-            padding: 20px 15px;
-            border-radius: 16px;
-            margin-bottom: 18px;
+            padding: 20px 16px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 20px rgba(27, 67, 50, 0.16);
         }
-        header h1 { margin: 0 0 6px; font-size: 24px; }
-        header p { margin: 0; font-size: 14px; color: #d8f3dc; }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.14);
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #52b788;
+        }
+        .share-btn {
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 10px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .share-btn:active { transform: scale(0.97); }
+        header h1 { margin: 0 0 4px; font-size: 24px; }
+        header p { margin: 0; font-size: 13px; color: #d8f3dc; }
+        .hours-bar {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.16);
+            font-size: 12px;
+            color: #edf7f0;
+        }
         .section {
             background: var(--card);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 16px;
-            margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
         }
         .section h2 {
-            font-size: 17px;
+            font-size: 16px;
             color: var(--primary);
-            margin: 0 0 12px;
-            border-bottom: 2px solid var(--bg);
-            padding-bottom: 6px;
+            margin: 0;
+        }
+        .reset-btn {
+            background: #f3f5f4;
+            color: #333;
+            border: 1px solid #d6dcd8;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
         }
         .item-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 10px 12px;
+            padding: 11px 12px;
             margin-bottom: 8px;
-            border: 1px solid #e5e5e5;
-            border-radius: 10px;
-            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fcfdfb;
         }
         .item-row:last-child { margin-bottom: 0; }
-        .item-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-        .item-name { font-weight: 600; font-size: 15px; }
-        .item-price { font-size: 13px; color: #555; font-weight: bold; }
+        .item-info { display: flex; flex-direction: column; gap: 2px; }
+        .item-name { font-weight: 700; font-size: 15px; }
+        .item-price { font-size: 13px; color: var(--primary); font-weight: 700; }
         .qty-box {
             display: flex;
             align-items: center;
@@ -74,14 +134,14 @@
             flex-shrink: 0;
         }
         .qty-btn {
-            width: 32px;
-            height: 32px;
-            border: 1px solid var(--primary);
+            width: 34px;
+            height: 34px;
+            border: 1.5px solid var(--primary);
             background: #fff;
             color: var(--primary);
-            border-radius: 8px;
-            font-size: 18px;
-            font-weight: bold;
+            border-radius: 9px;
+            font-size: 19px;
+            font-weight: 700;
             cursor: pointer;
             line-height: 1;
         }
@@ -89,15 +149,13 @@
         .qty-val {
             min-width: 24px;
             text-align: center;
-            font-weight: bold;
+            font-weight: 800;
             font-size: 15px;
         }
-        .extra-group {
-            margin-bottom: 14px;
-        }
-        .extra-group:last-child { margin-bottom: 0; }
+        .extra-group { margin-bottom: 14px; }
+        .extra-group:last-of-type { margin-bottom: 0; }
         .extra-title {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             color: var(--primary);
             margin-bottom: 8px;
@@ -108,13 +166,13 @@
             gap: 8px;
         }
         .chip {
-            border: 1px solid #d0d7d4;
+            border: 1px solid #cfd8d3;
             background: #fff;
-            color: #222;
+            color: var(--text);
             padding: 8px 12px;
             border-radius: 10px;
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
             transition: 0.15s;
         }
@@ -125,72 +183,123 @@
         }
         .selected-extras {
             margin-top: 10px;
-            font-size: 13px;
-            color: #444;
+            font-size: 12.5px;
+            color: var(--muted);
+            background: #f7f9f8;
+            padding: 8px 10px;
+            border-radius: 10px;
         }
-        .input-group {
-            margin-bottom: 10px;
-        }
+        .input-group { margin-bottom: 11px; }
         .input-group:last-child { margin-bottom: 0; }
         .input-group label {
             display: block;
-            font-size: 14px;
-            margin-bottom: 4px;
-            font-weight: bold;
+            font-size: 13.5px;
+            margin-bottom: 5px;
+            font-weight: 700;
         }
-        .input-group input, .input-group textarea {
+        .input-group input,
+        .input-group textarea,
+        .input-group select {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 10px;
-            font-size: 15px;
+            padding: 11px 12px;
+            border: 1px solid #cbd3ce;
+            border-radius: 11px;
+            font-size: 14.5px;
+            background: #fff;
+            color: var(--text);
         }
-        .total-box {
+        .summary-box {
+            background: var(--card);
+            border: 1.5px solid var(--primary);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 12px;
+        }
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .total-line {
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 18px;
-            font-weight: bold;
+            font-weight: 800;
             color: var(--primary);
-            margin-bottom: 12px;
-            padding: 0 4px;
+            padding-top: 8px;
+            border-top: 1px dashed #cfd8d3;
         }
         .btn-whatsapp {
             width: 100%;
-            background: #25D366;
-            color: white;
+            background: var(--success);
+            color: #fff;
             border: none;
-            padding: 14px;
-            border-radius: 12px;
+            padding: 15px;
+            border-radius: 14px;
             font-size: 17px;
-            font-weight: bold;
+            font-weight: 800;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.28);
         }
-        .btn-whatsapp:active { transform: scale(0.98); }
+        .btn-whatsapp:active { transform: scale(0.99); }
+        .install-tip {
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #123023;
+            color: #fff;
+            padding: 9px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 99;
+        }
+        .toast.show { opacity: 1; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <header>
+        <div class="header-top">
+            <div class="status-badge">
+                <span class="dot" id="status-dot"></span>
+                <span id="status-text">مفتوح للتوصيل الآن</span>
+            </div>
+            <button type="button" class="share-btn" onclick="shareMenu()">مشاركة الرابط</button>
+        </div>
         <h1>🍵 خيمة اسلام</h1>
         <p>تاي ومكسرات • توصيل سريع للغرف</p>
+        <div class="hours-bar" id="hours-text">أوقات التوصيل: يومياً مساءً حسب الجولات (الحد الأدنى للطلبية حسب التوفر)</div>
     </header>
 
-    <!-- أنواع التاي والكمية -->
+    <!-- 1. أنواع التاي -->
     <div class="section">
-        <h2>1. أنواع التاي والكمية</h2>
+        <div class="section-head">
+            <h2>1. أنواع التاي والكمية</h2>
+            <button type="button" class="reset-btn" onclick="resetOrder()">تصفير الكل</button>
+        </div>
         <div id="tea-list"></div>
     </div>
 
-    <!-- الإضافات -->
+    <!-- 2. الإضافات -->
     <div class="section">
-        <h2>2. الإضافات (اختياري)</h2>
+        <div class="section-head">
+            <h2>2. الإضافات (اختياري)</h2>
+        </div>
 
         <div class="extra-group">
             <div class="extra-title">🥜 كاوكاو مالح</div>
@@ -205,34 +314,78 @@
         <div class="selected-extras" id="extras-summary">الإضافات المختارة: لا يوجد</div>
     </div>
 
-    <!-- معلومات التوصيل -->
+    <!-- 3. المكان والدفع -->
     <div class="section">
-        <h2>3. وين نوصلوهالك؟</h2>
-        <div class="input-group">
-            <label>البلوك / الجناح</label>
-            <input type="text" id="block" placeholder="مثال: بلوك A">
+        <div class="section-head">
+            <h2>3. وين نوصلوهالك؟</h2>
         </div>
+
         <div class="input-group">
-            <label>رقم الغرفة</label>
+            <label>اختيار سريع للبلوك / الجناح</label>
+            <div class="chips" id="block-chips" style="margin-bottom: 8px;"></div>
+            <input type="text" id="block" placeholder="أو اكتب البلوك يدوياً (مثال: بلوك A)">
+        </div>
+
+        <div class="input-group">
+            <label>رقم الغرفة *</label>
             <input type="text" id="room" placeholder="مثال: 200">
         </div>
+
+        <div class="input-group">
+            <label>طريقة الدفع</label>
+            <select id="payment">
+                <option value="نقداً عند الاستلام">نقداً عند الاستلام</option>
+                <option value="بريدي موب (BaridiMob)">بريدي موب (BaridiMob)</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>رقم هاتف (اختياري)</label>
+            <input type="tel" id="phone-client" placeholder="مثال: 0550... لتسهيل التواصل">
+        </div>
+
         <div class="input-group">
             <label>ملاحظة (اختياري)</label>
             <textarea id="note" rows="2" placeholder="مثلاً: سكر، ولا سكر خفيف..."></textarea>
         </div>
     </div>
 
-    <div class="total-box">
-        <span>المجموع:</span>
-        <span id="total">0 دج</span>
+    <!-- الملخص والإرسال -->
+    <div class="summary-box">
+        <div class="summary-line">
+            <span>مجموع التاي:</span>
+            <span id="tea-subtotal">0 دج</span>
+        </div>
+        <div class="summary-line">
+            <span>مجموع الإضافات:</span>
+            <span id="extras-subtotal">0 دج</span>
+        </div>
+        <div class="total-line">
+            <span>المجموع الكلي:</span>
+            <span id="total">0 دج</span>
+        </div>
     </div>
 
-    <button class="btn-whatsapp" onclick="sendOrder()">
-        <span>أطلب الآن عبر واتساب</span>
+    <button type="button" class="btn-whatsapp" onclick="sendOrder()">
+        أطلب الآن عبر واتساب
     </button>
+
+    <div class="install-tip">
+        نصيحة: من قائمة المتصفح اختر <strong>إضافة إلى الشاشة الرئيسية</strong> للوصول السريع.
+    </div>
 </div>
 
+<div class="toast" id="toast">تم نسخ رابط المنيو</div>
+
 <script>
+    // إعدادات سريعة قابلة للتعديل
+    const MENU_CONFIG = {
+        isOpen: true,
+        hoursLabel: 'أوقات التوصيل: يومياً مساءً حسب الجولات في الإقامة',
+        blocks: ['بلوك A', 'بلوك B', 'بلوك C', 'بلوك D', 'بلوك E'],
+        whatsappPhone: '213549232990'
+    };
+
     const teas = [
         { id: 'tea-normal', name: 'تاي عادي', price: 50 },
         { id: 'tea-honey', name: 'تاي بالعسل', price: 60 },
@@ -250,6 +403,32 @@
         salty: new Set(),
         smoked: new Set()
     };
+
+    function applyConfig() {
+        const dot = document.getElementById('status-dot');
+        const text = document.getElementById('status-text');
+        const hours = document.getElementById('hours-text');
+
+        hours.textContent = MENU_CONFIG.hoursLabel;
+        if (MENU_CONFIG.isOpen) {
+            dot.style.background = '#52b788';
+            text.textContent = 'مفتوح للتوصيل الآن';
+        } else {
+            dot.style.background = '#ff6b6b';
+            text.textContent = 'مغلق مؤقتاً';
+        }
+
+        const blockChips = document.getElementById('block-chips');
+        blockChips.innerHTML = MENU_CONFIG.blocks.map(b => `
+            <button type="button" class="chip" onclick="selectBlock('${b}', this)">${b}</button>
+        `).join('');
+    }
+
+    function selectBlock(blockName, btn) {
+        document.getElementById('block').value = blockName;
+        document.querySelectorAll('#block-chips .chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+    }
 
     function renderTeas() {
         const container = document.getElementById('tea-list');
@@ -280,7 +459,7 @@
     function changeTeaQty(id, delta) {
         teaQty[id] = Math.max(0, teaQty[id] + delta);
         document.getElementById('qty-' + id).textContent = teaQty[id];
-        updateTotal();
+        updateTotals();
     }
 
     function toggleExtra(groupKey, price, btn) {
@@ -292,7 +471,7 @@
             set.add(price);
             btn.classList.add('active');
         }
-        updateTotal();
+        updateTotals();
     }
 
     function getExtrasList() {
@@ -306,67 +485,117 @@
         return list;
     }
 
-    function updateTotal() {
-        let total = 0;
-
+    function updateTotals() {
+        let teaSubtotal = 0;
         teas.forEach(t => {
-            total += teaQty[t.id] * t.price;
+            teaSubtotal += teaQty[t.id] * t.price;
         });
 
         const extras = getExtrasList();
-        extras.forEach(e => {
-            total += e.price;
-        });
+        const extrasSubtotal = extras.reduce((sum, e) => sum + e.price, 0);
+        const total = teaSubtotal + extrasSubtotal;
 
-        const summaryEl = document.getElementById('extras-summary');
-        summaryEl.textContent = extras.length
+        document.getElementById('extras-summary').textContent = extras.length
             ? 'الإضافات المختارة: ' + extras.map(e => e.name).join(' + ')
             : 'الإضافات المختارة: لا يوجد';
 
+        document.getElementById('tea-subtotal').textContent = teaSubtotal + ' دج';
+        document.getElementById('extras-subtotal').textContent = extrasSubtotal + ' دج';
         document.getElementById('total').textContent = total + ' دج';
-        return total;
+
+        return { teaSubtotal, extrasSubtotal, total };
+    }
+
+    function resetOrder() {
+        teas.forEach(t => {
+            teaQty[t.id] = 0;
+            const el = document.getElementById('qty-' + t.id);
+            if (el) el.textContent = '0';
+        });
+        selectedExtras.salty.clear();
+        selectedExtras.smoked.clear();
+        document.querySelectorAll('#salty-chips .chip, #smoked-chips .chip, #block-chips .chip')
+            .forEach(c => c.classList.remove('active'));
+        document.getElementById('block').value = '';
+        document.getElementById('room').value = '';
+        document.getElementById('phone-client').value = '';
+        document.getElementById('note').value = '';
+        updateTotals();
+        showToast('تم تصفير الطلبية');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    async function shareMenu() {
+        const url = window.location.href.split('?')[0];
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: 'خيمة اسلام', url });
+                return;
+            } catch (_) {}
+        }
+        if (navigator.clipboard) {
+            await navigator.clipboard.writeText(url);
+            showToast('تم نسخ رابط المنيو');
+        }
     }
 
     function sendOrder() {
+        if (!MENU_CONFIG.isOpen) {
+            const ok = confirm('الخيمة راهي مغلقة مؤقتاً، تحب تبعث الطلبية كحجز مسبق؟');
+            if (!ok) return;
+        }
+
         const chosenTeas = teas.filter(t => teaQty[t.id] > 0);
         const extras = getExtrasList();
         const block = document.getElementById('block').value.trim();
         const room = document.getElementById('room').value.trim();
+        const payment = document.getElementById('payment').value;
+        const phoneClient = document.getElementById('phone-client').value.trim();
         const note = document.getElementById('note').value.trim();
-        const total = updateTotal();
+        const { teaSubtotal, extrasSubtotal, total } = updateTotals();
 
         if (chosenTeas.length === 0 && extras.length === 0) {
-            alert('من فضلك اختار نوع تاي أو إضافة قبل الإرسال!');
+            alert('من فضلك اختار نوع تاي أو إضافة قبل الإرسال.');
             return;
         }
-
         if (!room) {
-            alert('من فضلك اكتب رقم الغرفة باش نعرفو وين نوصلو الطلبية!');
+            alert('من فضلك اكتب رقم الغرفة.');
             return;
         }
 
-        let message = `السلام عليكم، حاب نطلب من *خيمة اسلام*:%0A`;
+        const nowTime = new Date().toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+
+        let message = `السلام عليكم، طلبية جديدة من *خيمة اسلام*:%0A`;
+        message += `🕒 *الوقت:* ${nowTime}%0A`;
 
         if (chosenTeas.length) {
             const teaLines = chosenTeas.map(t => `${t.name} ×${teaQty[t.id]}`).join('، ');
-            message += `🍵 *التاي:* ${teaLines}%0A`;
+            message += `🍵 *التاي:* ${teaLines} (${teaSubtotal} دج)%0A`;
         } else {
             message += `🍵 *التاي:* بدون تاي%0A`;
         }
 
-        message += `🥜 *الإضافات:* ${extras.length ? extras.map(e => e.name).join(' + ') : 'بدون إضافات'}%0A`;
+        message += `🥜 *الإضافات:* ${extras.length ? extras.map(e => e.name).join(' + ') + ` (${extrasSubtotal} دج)` : 'بدون إضافات'}%0A`;
         message += `🏠 *المكان:* ${block ? block + ' - ' : ''}غرفة ${room}%0A`;
+        message += `💳 *الدفع:* ${payment}%0A`;
+        if (phoneClient) message += `📞 *هاتف:* ${phoneClient}%0A`;
         if (note) message += `📝 *ملاحظة:* ${note}%0A`;
-        message += `💰 *المجموع:* ${total} دج`;
+        message += `💰 *المجموع الكلي:* ${total} دج`;
 
-        const phone = '213549232990';
-        window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        window.open(`https://wa.me/${MENU_CONFIG.whatsappPhone}?text=${message}`, '_blank');
     }
 
+    applyConfig();
     renderTeas();
     renderChips('salty-chips', saltyPrices, 'salty', 'مالح');
     renderChips('smoked-chips', smokedPrices, 'smoked', 'مدخن');
-    updateTotal();
+    updateTotals();
 </script>
 
 </body>
